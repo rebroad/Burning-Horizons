@@ -1,9 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
-import { attachMultiplayer } from './server/multiplayer.mjs';
 
 export default defineConfig( ( { mode } ) => ( {
-	plugins: [ mode === 'pages' ? {
+	plugins: mode === 'pages' ? [ {
 		name: 'tidewater-public-site',
 		transformIndexHtml() {
 			return [
@@ -19,11 +18,7 @@ export default defineConfig( ( { mode } ) => ( {
 				this.emitFile( { type: 'asset', fileName: 'licenses/avian3d/' + file, source: read( './rally-physics/vendor/avian3d/' + file ) } );
 			}
 		},
-	} : {
-		name: 'tidewater-shared-driving',
-		configureServer( server ) { const close = attachMultiplayer( server.httpServer ); server.httpServer.on( 'close', close ); },
-		configurePreviewServer( server ) { const close = attachMultiplayer( server.httpServer ); server.httpServer.on( 'close', close ); },
-	} ],
+	} ] : [],
 	// relative asset paths: the build runs from any sub-path (GitHub Pages serves it under /tidewater/)
 	base: './',
 	build: { target: 'esnext', chunkSizeWarningLimit: 4000 },
