@@ -136,7 +136,7 @@ Add these to the URL, for example `?fly&noAudio`:
 
 ## Running locally
 
-The compiled physics module and the largest new vehicle models are stored losslessly under `assets/distribution/`. `npm ci`, `npm run dev` and `npm run build` prepare the ordinary runtime files in `public/`. If installation scripts are disabled, run `npm run assets:prepare` before direct tests. Building the Rust module or rebuilding one of those models refreshes its distribution file. Game and server URLs stay the same.
+The compiled physics module and the largest new vehicle models are stored losslessly under `assets/distribution/`. For local play, `npm ci` installs dependencies and its postinstall script prepares the ordinary runtime files in `public/`; then `npm run dev` starts the development server. `npm run build` is optional and creates a production build in `dist/`. If installation scripts are disabled, run `npm run assets:prepare` before direct tests. Building the Rust module or rebuilding one of those models refreshes its distribution file. Game and server URLs stay the same.
 
 ### Driving
 
@@ -214,9 +214,9 @@ GPU access. See [Rally integration](docs/rally-integration.md) and
 [car physics](docs/rally-physics.md) for rebuilding and verification details.
 
 ```sh
-npm install
+npm ci
 npm run dev      # http://127.0.0.1:5189
-npm run build    # static build in dist/
+# Optional: npm run build  # production build in dist/
 ```
 
 Every push to the fork’s default branch, `playable`, deploys the single-player build to GitHub Pages. Run `npm run test:pages` to exercise the production build under the project URL before publishing.
